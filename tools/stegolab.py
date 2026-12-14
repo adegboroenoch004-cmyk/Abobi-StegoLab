@@ -15,64 +15,59 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 MAGIC = b"ABST"
 HEADER_LENGTH = 39
 ITERATIONS = 310000
+MAX_IMAGE_PIXELS = 40_000_000
 
 
 def extract_envelope(image_path):
+    with Image.open(image_path) as image:
+        if image.format != "PNG":
+            raise ValueError("Only PNG images are supported.")
 
-    image = Image.open(image_path)
+        width, height = image.size
 
-    if image.format != "PNG":
-        raise ValueError("Only PNG images are supported.")
+        if width * height > MAX_IMAGE_PIXELS:
+            raise ValueError(
+                f"Image exceeds the {MAX_IMAGE_PIXELS:,}-pixel limit."
+            )
+        maximum = (width * height * 3) // 8 - 4
 
-    pixels = list(image.convert("RGBA").getdata())
+        if maximum < HEADER_LENGTH + 16:
+            raise ValueError("Image is too small.")
 
-    bits = []
+        output = bytearray()
+        accumulator = 0
+        bit_count = 0
+        target_length = None
 
-    for r, g, b, a in pixels:
-        bits.extend([
-            r & 1,
-            g & 1,
-            b & 1
-        ])
+        for y in range(height):
+            row = image.crop(
+                (0, y, width, y + 1)
+            ).convert("RGB").tobytes()
 
-    def bits_to_bytes(bit_data):
+            for channel in row:
+                accumulator = (accumulator << 1) | (channel & 1)
+                bit_count += 1
 
-        result = bytearray()
+                if bit_count == 8:
+                    output.append(accumulator)
+                    accumulator = 0
+                    bit_count = 0
 
-        for i in range(0, len(bit_data), 8):
+                    if len(output) == 4:
+                        payload_length = struct.unpack(">I", output)[0]
 
-            value = 0
+                        if payload_length < HEADER_LENGTH + 16:
+                            raise ValueError("No valid hidden payload found.")
 
-            for bit in bit_data[i:i + 8]:
-                value = (value << 1) | bit
+                        if payload_length > maximum:
+                            raise ValueError("Invalid payload length.")
 
-            result.append(value)
+                        target_length = payload_length + 4
 
-        return bytes(result)
+                    if target_length is not None and len(output) == target_length:
+                        return bytes(output[4:])
 
-    if len(bits) < 32:
-        raise ValueError("Image is too small.")
-
-    length_data = bits_to_bytes(bits[:32])
-
-    payload_length = struct.unpack(
-        ">I",
-        length_data
-    )[0]
-
-    maximum = len(bits) // 8 - 4
-
-    if payload_length < HEADER_LENGTH + 16:
-        raise ValueError("No valid hidden payload found.")
-
-    if payload_length > maximum:
-        raise ValueError("Invalid payload length.")
-
-    payload_bits = bits[
-        32:(payload_length + 4) * 8
-    ]
-
-    return bits_to_bytes(payload_bits)
+    raise ValueError("Incomplete hidden payload.")
 
 
 def decrypt_envelope(envelope, password):

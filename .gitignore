@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.bak
+memory_test.png
+corrupt_test.png
