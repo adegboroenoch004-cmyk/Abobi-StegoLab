@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Abobi StegoLab - Open Steganography and Encryption Platform">
+
+    <title>Abobi StegoLab</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="brand">
+            <div class="logo">A</div>
+            <div>
+                ABOBI <span>STEGOLAB</span>
+                <small>OPEN STEGANOGRAPHY LAB</small>
+            </div>
+        </div>
+
+        <span class="version">VERSION 0.1</span>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <p class="eyebrow">
+                CYBERSECURITY • PRIVACY • OPEN FORMAT
+            </p>
+
+            <h1>
+                Hide in <span>plain sight.</span>
+            </h1>
+
+            <p class="lead">
+                Encrypt confidential messages, conceal them
+                inside digital files and retrieve them using
+                compatible external tools.
+            </p>
+
+            <div class="notice">
+                <strong>Privacy first:</strong>
+                Your files and messages are processed locally
+                in your browser.
+            </div>
+        </section>
+
+        <section class="workspace">
+
+            <!-- ENCODING SECTION -->
+
+            <article class="panel">
+
+                <p class="step">01 / ENCODE</p>
+
+                <h2>Hide a secret message</h2>
+
+                <label for="coverFile">
+                    Select cover PNG image
+                </label>
+
+                <input
+                    type="file"
+                    id="coverFile"
+                    accept="image/png"
+                >
+
+                <p id="coverName">
+                    No image selected
+                </p>
+
+                <img
+                    id="coverPreview"
+                    alt="Cover image preview"
+                    hidden
+                >
+
+                <label for="message">
+                    Confidential message
+                </label>
+
+                <textarea
+                    id="message"
+                    rows="5"
+                    placeholder="Enter your secret message..."
+                ></textarea>
+
+                <label for="encodePassword">
+                    Encryption password
+                </label>
+
+                <input
+                    type="password"
+                    id="encodePassword"
+                    placeholder="Enter a strong password"
+                >
+
+                <button id="encodeBtn">
+                    ENCRYPT & HIDE MESSAGE
+                </button>
+
+                <p id="encodeStatus" role="status"></p>
+
+                <a id="downloadLink" hidden>
+                    DOWNLOAD STEGO IMAGE
+                </a>
+
+            </article>
+
+            <!-- DECODING SECTION -->
+
+            <article class="panel">
+
+                <p class="step">02 / DECODE</p>
+
+                <h2>Recover hidden message</h2>
+
+                <label for="stegoFile">
+                    Select steganographic PNG
+                </label>
+
+                <input
+                    type="file"
+                    id="stegoFile"
+                    accept="image/png"
+                >
+
+                <p id="stegoName">
+                    No image selected
+                </p>
+
+                <label for="decodePassword">
+                    Decryption password
+                </label>
+
+                <input
+                    type="password"
+                    id="decodePassword"
+                    placeholder="Enter the original password"
+                >
+
+                <button id="decodeBtn">
+                    EXTRACT MESSAGE
+                </button>
+
+                <p id="decodeStatus" role="status"></p>
+
+                <label for="recovered">
+                    Recovered message
+                </label>
+
+                <textarea
+                    id="recovered"
+                    rows="5"
+                    readonly
+                    placeholder="Recovered message appears here..."
+                ></textarea>
+
+            </article>
+
+        </section>
+
+        <!-- PROJECT INFORMATION -->
+
+        <section class="panel information">
+
+            <p class="step">03 / TECHNOLOGY</p>
+
+            <h2>How Abobi StegoLab works</h2>
+
+            <div class="technology">
+
+                <div>
+                    <h3>AES-256-GCM</h3>
+                    <p>
+                        Encrypts and authenticates confidential
+                        messages before embedding.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>LSB STEGANOGRAPHY</h3>
+                    <p>
+                        Conceals encrypted data inside image
+                        colour channels.
+                    </p>
+                </div>
+
+                <div>
+                    <h3>OPEN FORMAT</h3>
+                    <p>
+                        Allows independently developed
+                        compatible tools to recover messages.
+                    </p>
+                </div>
+
+            </div>
+
+            <p class="warning">
+                Note: Steganography does not guarantee
+                undetectability. Image modification can
+                destroy concealed information.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        ABOBI STEGOLAB © 2026
+        <p>Built for cybersecurity education and research.</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
