@@ -64,7 +64,7 @@ Abobi-StegoLab/
 
 1. Clone the repository
 
-git clone https://github.com/adegboroenoch004-cmyk/Abobi-StegoLab..git
+git clone https://github.com/adegboroenoch004-cmyk/Abobi-StegoLab.git
 
 2. Enter the project directory
 
